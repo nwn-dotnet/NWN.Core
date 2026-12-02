@@ -2035,6 +2035,21 @@ namespace NWN.Core.NWNX
       NWNXCall(NWNX_Creature, "ModifyNumberBonusSpells");
     }
 
+    /// Keep a wielded item visible while oCreature casts a spell.
+    /// <param name="oCreature">The creature.</param>
+    /// <param name="nInventorySlot">INVENTORY_SLOT_RIGHTHAND or INVENTORY_SLOT_LEFTHAND, or -1 to remove.</param>
+    /// <param name="bPersist">Whether this should persist to the .bic file (for PCs).</param>
+    /// @note The game hides wielded items during casting animations. Spells cast from an item already keep that item visible.
+    /// @note Overlay animations of the wielded weapon, such as plpause1 for a staff, keep playing on the arm while the item is visible. Replace them during the cast if they fight the casting animation.
+    /// @note Persistence is enabled after a server reset by the first use of this function. Recommended to trigger on a dummy target OnModuleLoad to enable persistence.
+    public static void SetItemVisibleWhileCasting(uint oCreature, int nInventorySlot, int bPersist = FALSE)
+    {
+      NWNXPushInt(bPersist);
+      NWNXPushInt(nInventorySlot);
+      NWNXPushObject(oCreature);
+      NWNXCall(NWNX_Creature, "SetItemVisibleWhileCasting");
+    }
+
     // @}
   }
 
